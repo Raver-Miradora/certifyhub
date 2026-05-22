@@ -30,46 +30,34 @@ The platform features a visual drag-and-drop certificate designer, bulk generati
 
 ## Features
 
-### 🎨 Visual Certificate Designer
-- **Drag-and-drop canvas editor** powered by Konva.js (700×500 design canvas)
+### Visual Certificate Designer
+- **Drag-and-drop canvas editor** powered by Konva.js 
 - **5 built-in certificate presets**: Classic Formal, Modern Purple, Elegant Gold, Tech Dark, Minimal Clean
-- Upload custom background images or use presets
-- Resizable name bounding box with auto-font-scaling for long names
-- Configurable text styles: 8 web-safe fonts, adjustable size/color/weight (bold, italic)
-- Draggable QR code with adjustable size
-- Optional elements: date issued, certificate ID, issuer info, signature, topics, unlimited custom texts
 
-### ⚡ Bulk Certificate Generation
-- Upload an **Excel/CSV** file with recipient names and emails
+
+### Bulk Certificate Generation
 - Generates **high-definition certificates** at 3× resolution (2100×1500px) for print quality
-- Each certificate gets a **unique ID** (e.g., `CERT-1707533524542-6435`)
 - Embedded **QR code** linking to the public verification page
-- Supports up to **500 recipients** per batch
 
-### 📧 Automated Email Delivery
+### Automated Email Delivery
 - Optional email delivery via Gmail SMTP
 - Each recipient receives their personalized certificate as an attachment
-- Includes a verification link in the email body
 
-### 🔐 QR Code Verification
+### QR Code Verification
 - **Public verification portal** — no login required
 - Verify by scanning the QR code or entering the certificate ID manually
-- Displays: recipient name, event name, issue date, and certificate image
-- Animated success/failure states with shield icons
 
-### 📊 Admin Dashboard
-- **Three-tab interface**: Workspace, Templates, History
+### Admin Dashboard
 - Real-time stats: templates count, certificates issued, emails recorded
 - Template management: reuse, delete, view associated certificates
 - Certificate history: searchable/filterable table with download and verify links
-- Responsive design with mobile sidebar navigation
 
-### 🎭 Theming
+### Theming
 - **3 built-in themes**: Dark, Light, Midnight
 - 30+ color tokens per theme for consistent styling
 - Theme preference persisted to localStorage
 
-### 🔒 Security
+### Security
 - JWT authentication via HttpOnly cookies (with `secure` + `sameSite` flags)
 - Helmet.js security headers (CSP, HSTS, X-Frame-Options, etc.)
 - Rate limiting: 10 login attempts per 15 minutes, 100 API requests per minute
@@ -89,48 +77,6 @@ The platform features a visual drag-and-drop certificate designer, bulk generati
 | **Backend** | Node.js 20+, Express 5, JWT, Multer, node-canvas, QRCode, Nodemailer |
 | **Database** | MySQL 8.0 (via mysql2 connection pool) |
 | **Deployment** | Azure App Service (backend) + Azure Static Web Apps (frontend) |
-
----
-
-## Project Structure
-
-```
-certifyhub/
-├── client/                     # React frontend (Vite)
-│   ├── public/
-│   │   └── staticwebapp.config.json
-│   ├── src/
-│   │   ├── components/
-│   │   │   └── Navbar.jsx
-│   │   ├── pages/
-│   │   │   ├── Dashboard.jsx   # Main admin UI (visual designer + templates + history)
-│   │   │   ├── Home.jsx        # Landing page
-│   │   │   ├── Login.jsx       # Admin login
-│   │   │   └── Verify.jsx      # Public certificate verification
-│   │   ├── App.jsx             # Router setup
-│   │   ├── App.css
-│   │   ├── config.js           # API base URL configuration
-│   │   ├── index.css           # Global styles
-│   │   ├── main.jsx            # Entry point
-│   │   └── ThemeContext.jsx     # Theme provider (Dark/Light/Midnight)
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-│
-├── server/                     # Express.js backend
-│   ├── index.js                # Main server (routes, middleware, cert generation)
-│   ├── db.js                   # MySQL connection pool
-│   ├── startup.sh              # Azure App Service startup script
-│   ├── generated_certs/        # Output directory for generated certificate PNGs
-│   ├── uploads/                # Uploaded template backgrounds and Excel files
-│   ├── public/                 # Production build of the React frontend
-│   ├── .env.example            # Environment variable template
-│   └── package.json
-│
-├── AZURE_DEPLOY.md             # Azure deployment guide
-├── .gitignore
-└── README.md
-```
 
 ---
 
@@ -279,46 +225,6 @@ Anyone can verify a certificate at `/verify` by entering the certificate ID or s
 
 ---
 
-## API Endpoints
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| `POST` | `/api/login` | Rate-limited | Admin login |
-| `POST` | `/api/logout` | No | Clear auth cookie |
-| `POST` | `/api/save-template` | JWT | Save certificate template design |
-| `POST` | `/api/generate-bulk` | JWT | Generate certificates from Excel |
-| `GET` | `/api/verify/:uuid` | Public | Verify a certificate |
-| `GET` | `/api/templates` | JWT | List all templates |
-| `DELETE` | `/api/templates/:id` | JWT | Delete a template |
-| `GET` | `/api/certificates` | JWT | List certificates |
-| `GET` | `/api/stats` | JWT | Dashboard statistics |
-| `GET` | `/api/certificates/:uuid/download` | JWT | Download certificate PNG |
-
----
-
-## Deployment
-
-See [AZURE_DEPLOY.md](AZURE_DEPLOY.md) for a complete Azure deployment guide covering:
-- Azure App Service (Node.js backend)
-- Azure Static Web Apps (React frontend)
-- Azure Database for MySQL Flexible Server
-
-### Production Build
-
-```bash
-# Build the frontend (outputs to server/public/)
-cd client
-npm run build
-
-# Start the production server
-cd ../server
-NODE_ENV=production node index.js
-```
-
-In production, the Express server serves both the API and the React SPA from `server/public/`.
-
----
-
 ## Excel File Format
 
 The Excel file for bulk generation should have the following columns:
@@ -329,12 +235,6 @@ The Excel file for bulk generation should have the following columns:
 | Maria Santos | maria@email.com |
 
 Accepted column headers: `Name`, `name`, `Student Name` for the name field; `Email`, `email` for the email field. The email column is optional (needed only if sending emails).
-
----
-
-## Screenshots
-
-> _Coming soon — design your first certificate to see the magic!_
 
 ---
 
